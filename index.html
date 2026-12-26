@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161618);--ink:light-dark(#2b2d31,#ececee);--mute:light-dark(#6c7076,#9da0a6);--line:light-dark(#e4e4e9,#2f3034);--sh:0 1px 2px light-dark(#1c1c2820,#0008);--pop:0 14px 32px light-dark(#3a2f5c40,#000a),0 2px 6px light-dark(#3a2f5c1f,#0006);--soft:light-dark(#f4f4f4,#1c1c1c);--badbg:light-dark(#fff3f5,#24191c);--pink:#ffc9d3;--mint:#c5ecd5;--lav:#d9d0fa;--butter:#fbeeb0;--sky:#c6e2fa;--peach:#ffd9bd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.28 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 h1,h2,p{margin:0}h1{font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:600;letter-spacing:-.02em}h2{font-size:20px;line-height:1.2;font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -27,15 +27,20 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 100px env(safe-
 <style>
 .top{padding-top:28px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.tabs{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px;padding:4px;border-radius:13px;background:var(--soft)}.tabs button{min-height:44px;padding:6px 26px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:600;cursor:pointer}.tabs [aria-selected=true]{background:light-dark(#fff,#36383d);color:var(--ink);box-shadow:var(--sh)}
+body[data-tab=liq] .t1,body:not([data-tab=liq]) .t2{display:none!important}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi div{background:var(--lav);color:#2b2d31;border-radius:10px;padding:15px 16px}.kpi div:nth-child(2){background:var(--mint)}.kpi div:nth-child(3){background:var(--butter)}.kpi div:nth-child(4){background:var(--pink)}
 .kpi b{display:block;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.02em}.kpi span{font-size:14px}
-@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div{padding:14px}}
+@media(max-width:600px){.tabs{display:grid}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div{padding:14px}}
 </style>
-<header class="top"><div class="w"><div class="hd"><h1>Учёт джинсов</h1><span id="off" class="wt" hidden></span></div><p class="warnb" id="ios" hidden>Это ещё Safari. Нажми Share, затем Add to Home Screen, и дальше открывай учёт с иконки: там своя память, записи отсюда туда не попадут.</p><div class="kpi" id="kpi"></div></div></header>
+<header class="top"><div class="w"><div class="hd"><h1>Учёт джинсов</h1><span id="off" class="wt" hidden></span></div><p class="warnb" id="ios" hidden>Это ещё Safari. Нажми Share, затем Add to Home Screen, и дальше открывай учёт с иконки: там своя память, записи отсюда туда не попадут.</p><div class="tabs" role="tablist" aria-label="Разделы"><button role="tab" id="tb-list" data-tab="list" aria-selected="true">Учёт</button><button role="tab" id="tb-liq" data-tab="liq" aria-selected="false">Ликвидность</button></div><div class="kpi t1" id="kpi"></div></div></header>
 
 <style>
-.bar{display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1.4fr;gap:10px;padding-block:22px 10px}
+.bar{display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1.4fr;gap:10px;padding-block:22px 4px}
+.lnk{border:0;background:none;padding:0;min-height:44px;font-weight:500;cursor:pointer;text-align:start}.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.mz{display:inline-flex;align-items:center;gap:6px;margin-block:-11px}.mz::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}.mz[aria-expanded=true]::after{rotate:225deg;translate:0 2px}.mz+dl{margin-top:4px}
+.pic{position:relative}.pic i{position:absolute;right:4px;bottom:4px;min-width:22px;padding:3px 6px;border-radius:7px;background:#141b33cc;color:#fff;font:600 12px/1.2 Inter,system-ui,sans-serif;text-align:center}
 #msg{padding:36px 0;font-size:18px}
 .row{position:relative;display:grid;grid-template-columns:76px minmax(0,1.5fr) minmax(0,1.35fr) minmax(0,1.5fr) minmax(0,1.05fr);gap:18px;padding:18px 12px;border-top:1px solid var(--line);align-items:start}
 .row.bad{background:var(--badbg)}.lk{position:absolute;top:-13px;right:12px;font-size:13px;line-height:24px;padding:0 10px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
@@ -48,43 +53,71 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 100px env(safe-
 @media(max-width:900px){.bar{grid-template-columns:1fr 1fr}.row{grid-template-columns:76px minmax(0,1fr) minmax(0,1fr)}.row>:nth-child(2){grid-column:2/4}.row>:nth-child(3){grid-column:1/3}.row>:nth-child(4){grid-column:1/4;grid-row:3}.row>:nth-child(5){grid-column:3/4}}
 #fab{position:fixed;right:max(16px,calc((100vw - 1240px)/2 + 16px));bottom:max(20px,env(safe-area-inset-bottom));z-index:5;width:60px;height:60px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-content:center;box-shadow:var(--pop);cursor:pointer}
 </style>
-<main class="w"><div class="bar"><input id="q" type="search" placeholder="Найти по названию или заметке" aria-label="Поиск">
+<main class="w t1"><div class="bar"><input id="q" type="search" placeholder="Найти по названию или заметке" aria-label="Поиск">
 <select id="fs" aria-label="Статус"><option value="">Все статусы</option><option value="work">В работе</option><option value="sold">Проданы</option><option value="self">Себе</option><option value="bad">Не подошли</option></select>
 <select id="fc" aria-label="Крой"></select>
 <select id="so" aria-label="Порядок"><option value="sim">По совпадению замеров</option><option value="plus">По проценту прибыли</option><option value="cost">По закупке</option><option value="h">По росту</option><option value="new">Сначала новые</option></select></div>
-<p id="msg">Загружаю…</p><div id="list"></div></main>
+<button class="lnk" id="mzall" type="button"></button><p id="msg">Загружаю…</p><div id="list"></div></main>
 
 <style>
 .an{padding-block:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
-.an .ln{display:grid;grid-template-columns:110px 1fr 86px;gap:12px;align-items:center;padding:7px 0}.tr{display:flex;height:22px;background:var(--soft)}.tr{border-radius:6px;overflow:hidden}.tr i+i{background:var(--pink)!important}
+.an .ln{display:grid;grid-template-columns:112px 1fr 86px;line-height:1.15;gap:12px;align-items:center;padding:7px 0}.tr{display:flex;height:22px;background:var(--soft)}.tr{border-radius:6px;overflow:hidden}.tr i+i{background:var(--pink)!important}
 .an h2{margin-bottom:12px}.an p+p{margin-top:10px}
 details{border-top:1px solid var(--line);padding-block:18px 48px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-block:14px}label{display:block;font-size:14px}label>*{margin-top:4px;font-size:16px}
 @media(max-width:760px){.an{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="w an" id="an"></section>
-<section class="w" id="copy"><h2>Копия данных</h2><p class="m">Записи и фото лежат только на этом устройстве. Если удалить иконку приложения, они сотрутся, поэтому сохраняй копию. Ей же переносятся данные на другое устройство: записи сложатся, у одинаковых останется более свежая версия.</p><p id="last"></p><div class="bt"><button class="b p" id="exp">Сохранить копию</button><button class="b" id="imp">Загрузить копию</button><input id="impf" type="file" accept=".json,application/json" hidden></div></section>
-<section class="w"><details><summary>Как считаются выводы и где поменять границы</summary>
-<p class="s m" style="max-width:70ch">Крой определяется по выходу штанины. Если есть замер колена, важнее разница: низ шире колена на 5 см и больше — клёш, на 2–5 см — буткат. Рост: шаговый шов (или длина минус посадка минус 1 см) делится на долю ног в росте. Нижняя граница — с заломами или каблуком, верхняя — ровно по длине. Это ориентир: пропорции у людей разные.</p>
+<section class="w an t1" id="an"></section>
+<section class="w t1" id="copy"><h2>Копия данных</h2><p class="m">Записи, крутые пары и фото лежат только на этом устройстве. Если удалить иконку приложения, они сотрутся, поэтому сохраняй копию. Ей же переносятся данные на другое устройство: записи сложатся, у одинаковых останется более свежая версия.</p><p id="last"></p><div class="bt"><button class="b p" id="exp">Сохранить копию</button><button class="b" id="imp">Загрузить копию</button><input id="impf" type="file" accept=".json,application/json" hidden></div></section>
+<section class="w t1"><details><summary>Как считаются выводы и где поменять границы</summary>
+<p class="s m" style="max-width:70ch">Крой определяется по выходу штанины. Если есть замер колена, важнее разница: низ шире колена на 5 см и больше — клёш, на 2–5 см — буткат. Рост: шаговый шов (или длина минус посадка минус 1 см) делится на долю ног в росте. Нижняя граница — с заломами или каблуком, верхняя — ровно по длине. Посадка считается относительно роста: 18 см на рост 186 сидят ниже, чем на рост 160, границы ниже даны для роста 168. Это ориентир: пропорции у людей разные.</p>
 <div class="set" id="set"></div><button class="b" id="csv">Скачать таблицу CSV</button></details></section>
 
-<button id="fab" aria-label="Добавить пару" title="Добавить пару"><svg width="26" height="26" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.500v13M3.500 10h13" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></button>
+<style>
+.lq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 40px;padding-block:24px 34px;align-items:start}.lq h2{margin-bottom:14px}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;align-items:end}.lq textarea{display:block}.sub{margin-top:18px;font-weight:600}
+.vd{border-radius:12px;padding:16px 18px;background:var(--soft)}.vd b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.02em}.vd span{display:block;margin-top:5px}.vd.ok{background:var(--mint);color:#2b2d31}.vd.mid{background:var(--butter);color:#2b2d31}.vd.bad{background:var(--pink);color:#2b2d31}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;margin:16px 0 0}.chk dt{font-weight:600;display:flex;gap:8px}.chk dt::before{content:"";width:12px;height:12px;border-radius:4px;margin-top:3px;background:var(--line)}.chk .ok::before{background:#7fcf9f}.chk .mid::before{background:#eec94e}.chk .bad::before{background:#f58aa0}.chk dd{margin:0}.chk .tag{margin:0 2px 0 0}
+.cmp{width:100%;margin-top:18px;border-collapse:collapse;font-size:14px;line-height:1.15}.cmp th{font-weight:500;color:var(--mute);text-align:end;vertical-align:bottom;padding:0 0 7px 8px}.cmp td{text-align:end;padding:7px 0 7px 8px;border-top:1px solid var(--line)}.cmp :is(th,td):first-child{text-align:start;padding-left:0}.cmp td:last-child{white-space:nowrap}.cmp .r,.cmp .y{padding:2px 6px;border-radius:6px}.y{background:var(--butter);color:#2b2d31}.tip{padding:2px 8px;border-radius:7px}
+.rbt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cool{border-top:1px solid var(--line);padding-block:28px 34px}.cool .hd{margin-bottom:18px}.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px 28px}.rc{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}.rc p{margin-top:4px}.rc .tag{margin:7px 0 2px}
+#vw{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#0c0d10;color:#fff;overflow:hidden}
+#vs{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}#vs::-webkit-scrollbar{display:none}
+#vs div{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(64px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}#vs div{grid-template:minmax(0,1fr)/minmax(0,1fr)}#vs img{width:100%;height:100%;object-fit:scale-down;display:block}
+.vh{position:absolute;z-index:1;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 18px}.vh p{flex:1;line-height:1.15}.vh p b{display:block}.vh span{font-size:14px;color:#c4c6cc}
+#vw button{width:48px;height:48px;border:0;border-radius:12px;background:#ffffff24;color:#fff;cursor:pointer;display:grid;place-content:center}#vw button:hover{background:#4a4d55}#vw :focus-visible{outline-color:#fff}
+#vw .ar{background:#0c0d10b8;position:absolute;top:50%;translate:0 -50%;z-index:1}#vl{left:18px}#vr{right:18px}#vw .ar:disabled{visibility:hidden}@media(pointer:coarse){#vw .ar{display:none}}
+@media(max-width:900px){.lq{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.cool .b{width:100%}.rcs{grid-template-columns:minmax(0,1fr)}.rbt .b{flex:1}}
+</style>
+<section class="w t2"><div class="lq"><form id="cf" autocomplete="off"><h2>Проверить новую пару</h2>
+<label>Быстрый ввод: вставь запись как в заметках<textarea id="c-paste" rows="2" placeholder="джинсы клёш 450 пот 32 поб 38 длина 95 выход 21,5 посадка 15,5"></textarea></label>
+<div class="cg" id="cm"></div><p class="sub">Цена</p>
+<div class="cg"><label>Закупка, ₽<input id="c-cost" inputmode="decimal"></label><label>Доставка и ремонт, ₽<input id="c-extra" inputmode="decimal"></label><label>Продам за, ₽<input id="c-plan" inputmode="decimal"></label><label>Потолок аккаунта, ₽<input id="s-cap" inputmode="decimal"></label></div>
+<p class="s m" style="margin-top:10px">Потолок аккаунта: дороже этой суммы у тебя пока не купят. Подними, когда аккаунт раскачается.</p></form>
+<div id="res" aria-live="polite"></div></div>
+<div class="cool"><div class="hd"><h2>Крутые по фиту</h2><button class="b p" id="radd" type="button">Добавить крутую пару</button></div><div class="rcs" id="rcs"></div></div>
+<details><summary>Как считается ликвидность и где поменять границы</summary>
+<p class="s m" style="max-width:70ch">Масштаб берётся по длине. Если крутая пара 110 см, а новая 95, все остальные замеры крутой умножаются на 95/110, и новая сравнивается уже с ними. Совпало от 75% и ни один замер сильно не выбился: фит тот же. От 55%: спорно. Ниже или сильно мимо хотя бы по одному замеру: другой фит. Пары из учёта, которые не сели, тоже проверяются. Цена сходится, если набирается желаемый плюс из настроек учёта. Ниже границы ходового размера.</p>
+<div class="set" id="lset"></div></details></section>
+<dialog id="vw" aria-label="Просмотр фото"><div class="vh"><p aria-live="polite"><b id="vn"></b><span id="vc"></span></p><button id="vx" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><button class="ar" id="vl" type="button" aria-label="Предыдущее фото"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" id="vr" type="button" aria-label="Следующее фото"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="vs" tabindex="-1"></div></dialog>
+
+<button id="fab" class="t1" aria-label="Добавить пару" title="Добавить пару"><svg width="26" height="26" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.500v13M3.500 10h13" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></button>
 <style>
 dialog{width:min(940px,100%);max-width:100%;max-height:100dvh;height:min(100dvh,900px);margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:var(--pop)}dialog::backdrop{background:#0b0f1ccc}
 #f{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:100%}
 .fl{padding:24px}.fl h2{margin-bottom:16px}.gr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px}.gr>*{grid-column:span 2}.gr .w3{grid-column:span 3}.gr .w6{grid-column:1/-1}
 .pv{background:var(--soft);padding:24px}.pv p{margin-bottom:10px}
-.ph{display:flex;gap:8px;flex-wrap:wrap}.ph div{position:relative}.ph img{width:92px;height:122px;object-fit:cover;border-radius:6px;display:block}.ph button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:#141b33cc;color:#fff;border-radius:6px;cursor:pointer;font-size:20px}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph div{position:relative}.ph img{width:92px;height:122px;object-fit:cover;border-radius:6px;display:block}.ph .see{display:block;padding:0;border:0;background:none;cursor:pointer}#f.ref .nr,#f:not(.ref) .or{display:none}.ph [data-x]{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:#141b33cc;color:#fff;border-radius:6px;cursor:pointer;font-size:20px}
 .act{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;flex-wrap:wrap;padding-block:12px;border-top:1px solid var(--line)}
 #toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:9;border:0}#toast button{background:none;border:0;text-decoration:underline;font-weight:600;min-height:44px;cursor:pointer}
 @media(max-width:760px){dialog{height:100dvh;border-radius:0}#f{grid-template-columns:minmax(0,1fr)}.pv{border-radius:12px;padding:16px;margin-bottom:20px}.fl{padding:18px 16px 0}.gr>*{grid-column:span 3}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><div class="fl"><h2 id="dt"></h2>
-<div class="gr"><label class="w6" id="pw">Быстрый ввод: вставь запись как в заметках, поля заполнятся сами<textarea id="paste" rows="2" placeholder="джинсы прямые 450 пот 38-39 длина 100 выход 21 посадка 20"></textarea></label>
+<div class="gr"><label class="w6 or">Взять из учёта<select id="tk"></select></label><label class="w6" id="pw">Быстрый ввод: вставь запись как в заметках, поля заполнятся сами<textarea id="paste" rows="2" placeholder="джинсы прямые 450 пот 38-39 длина 100 выход 21 посадка 20"></textarea></label>
 <label class="w6">Название<input id="name" autocomplete="off"></label>
-<label>Цвет<select id="color"></select></label><label>Статус<select id="status"></select></label><label>Причина отказа<input id="reason" list="rs"></label><datalist id="rs"><option>Очень узкие<option>Не сели в талии<option>Не сели в бёдрах<option>Короткие<option>Странная посадка<option>Дефект<option>Продавец отменил</datalist></div>
+<label>Цвет<select id="color"></select></label><label class="nr">Статус<select id="status"></select></label><label class="nr">Причина отказа<input id="reason" list="rs"></label><datalist id="rs"><option>Очень узкие<option>Не сели в талии<option>Не сели в бёдрах<option>Короткие<option>Странная посадка<option>Дефект<option>Продавец отменил</datalist></div>
 <div class="gr" id="mf"></div>
-<div class="gr"><label>Закупка, ₽<input id="cost" inputmode="decimal"></label><label>Доставка и ремонт, ₽<input id="extra" inputmode="decimal"></label><label>Выставлены за, ₽<input id="ask" inputmode="decimal"></label><label>Проданы за, ₽<input id="sold" inputmode="decimal"></label>
+<div class="gr"><label class="nr">Закупка, ₽<input id="cost" inputmode="decimal"></label><label class="nr">Доставка и ремонт, ₽<input id="extra" inputmode="decimal"></label><label class="nr">Выставлены за, ₽<input id="ask" inputmode="decimal"></label><label><span id="sl">Проданы за, ₽</span><input id="sold" inputmode="decimal"></label>
 <label class="w6">Заметка<textarea id="note" rows="2"></textarea></label>
 <div class="w6" id="pz"><label>Фото<input id="file" type="file" accept="image/*" multiple></label><div class="ph" id="ph" style="margin-top:10px"></div></div></div>
 <div class="act"><button class="b p" id="save">Сохранить</button><button class="b" type="button" id="cl">Закрыть</button><button class="b d" type="button" id="del">Удалить</button><span id="er" class="r s" role="alert"></span></div></div>
@@ -98,9 +131,9 @@ const ST={way:'В пути',got:'Получены',listed:'Выложены',sol
 const COL=['','светлые','голубые','синие','тёмные','чёрные','серые','белые','коричневые'];
 // ключ, подпись, шаг сравнения в см
 const M=[['pot','Талия, ПОТ',2],['pob','Бёдра, ПОБ',2.5],['len','Длина',4],['rise','Посадка',2.5],['hem','Выход',2.5],['knee','Колено',2],['ins','Шаговый шов',4]];
-const DEF={skinny:16,slim:19,straight:22,boot:24.5,rlow:18,rmid:21,rhigh:25,leg:47,plus:60};
-const SL={skinny:'Скинни: выход до, см',slim:'Зауженные: выход до',straight:'Прямые: выход до',boot:'Буткат: выход до, дальше клёш',rlow:'Очень низкая посадка до',rmid:'Низкая посадка до',rhigh:'Средняя до, дальше высокая',leg:'Доля ног в росте, %',plus:'Желаемый плюс, %'};
-const CUTS=['Скинни','Зауженные','Прямые','Широкие прямые','Буткат','Клёш'], CC={'Скинни':'peach','Зауженные':'butter','Прямые':'sky','Широкие прямые':'sky','Буткат':'mint','Клёш':'lav'};
+const DEF={slim:19,straight:22,boot:24.5,rlow:18,rmid:21,rhigh:25,leg:47,plus:60,cap:1500,plo:32,phi:44,hlo:150,hhi:190};
+const SL={slim:'Скинни и зауженные: выход до, см',straight:'Прямые: выход до',boot:'Буткат: выход до, дальше клёш',rlow:'Очень низкая посадка до',rmid:'Низкая посадка до',rhigh:'Средняя до, дальше высокая',leg:'Доля ног в росте, %',plus:'Желаемый плюс, %'}, SQ={plo:'Талия, ПОТ от, см',phi:'Талия, ПОТ до, см',hlo:'Рост от, см',hhi:'Рост до, см'};
+const SLIM='Скинни и зауженные', CUTS=[SLIM,'Прямые','Широкие прямые','Буткат','Клёш'], CC={[SLIM]:'butter','Прямые':'sky','Широкие прямые':'sky','Буткат':'mint','Клёш':'lav'};
 const tag=c=>`<span class="big tag" style="background:var(--${CC[c]||'soft'})${c?'':';color:var(--ink)'}">${c||'Крой не ясен'}</span>`;
 // ---- память устройства (IndexedDB) ----
 const PH=new Map(), LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
@@ -109,34 +142,36 @@ const openDB=()=>new Promise((y,n)=>{const r=indexedDB.open('jeans-app',1);r.onu
 const tx=(names,f)=>new Promise((y,n)=>{const t=D0.transaction(names,'readwrite');t.oncomplete=()=>y();t.onerror=t.onabort=()=>n(t.error);f(t)});
 const all=async s=>{const st=D0.transaction(s).objectStore(s),k=rq(st.getAllKeys()),v=rq(st.getAll());const K=await k,V=await v;return K.map((x,i)=>[x,V[i]])};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-async function refresh(){rows=(await all('jeans')).map(([id,d])=>({...d,id}));ready=true;render()}
+async function refresh(){rows=(await all('jeans')).map(([id,d])=>({...d,id}));refs=(await all('meta')).filter(x=>x[0].startsWith('ref:')).map(([k,d])=>({...d,id:k.slice(4)})).sort((a,b)=>(b.at||0)-(a.at||0));ready=true;render();liq()}
 const local={doc(p){const[c,id]=p.split('/');return{
-  set:async d=>{if(c==='meta')await tx(['meta'],t=>t.objectStore('meta').put(d,id));else{await tx(['jeans','meta'],t=>{t.objectStore('jeans').put({...d,up:Date.now()},id);t.objectStore('meta').delete('gone:'+id)});await refresh()}},
+  set:async d=>{if(c==='refs'){await tx(['meta'],t=>{t.objectStore('meta').put({...d,up:Date.now()},'ref:'+id);t.objectStore('meta').delete('gone:ref:'+id)});await refresh()}else if(c==='meta')await tx(['meta'],t=>t.objectStore('meta').put(d,id));else{await tx(['jeans','meta'],t=>{t.objectStore('jeans').put({...d,up:Date.now()},id);t.objectStore('meta').delete('gone:'+id)});await refresh()}},
   update:async d=>{const o=await rq(D0.transaction('jeans').objectStore('jeans').get(id));if(!o)throw Error('no row');await local.set0(id,{...o,...d})},
-  delete:async()=>{await tx(['jeans','meta'],t=>{t.objectStore('jeans').delete(id);t.objectStore('meta').put(Date.now(),'gone:'+id)});await refresh()}}},
+  delete:async()=>{await tx(['jeans','meta'],t=>{if(c==='refs'){t.objectStore('meta').delete('ref:'+id);t.objectStore('meta').put(Date.now(),'gone:ref:'+id)}else{t.objectStore('jeans').delete(id);t.objectStore('meta').put(Date.now(),'gone:'+id)}});await refresh()}}},
   set0(id,d){return this.doc('jeans/'+id).set(d)},
   collection:c=>({doc:()=>local.doc(c+'/'+uid())})};
 const store={async upload(blob){const id=uid(),buf=await blob.arrayBuffer();await tx(['photos'],t=>t.objectStore('photos').put(buf,id));PH.set(id,URL.createObjectURL(blob));return{id}}};
-let rows=[],S={...DEF},db,assets,dl,ready=false,cur=null,photos=[],busy=0;
+let rows=[],refs=[],shown=[],kind='jeans',S={...DEF},db,assets,dl,ready=false,cur=null,photos=[],busy=0;
 
 const NUM='(\\d+(?:[.,]\\d+)?)(?:\\s*[-–—]\\s*(\\d+(?:[.,]\\d+)?))?';
 const mid=v=>{const m=String(v??'').match(new RegExp(NUM));if(!m)return null;const a=+m[1].replace(',','.'),b=m[2]?+m[2].replace(',','.'):a;return(a+b)/2};
 const money=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:null};
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+'\u00a0₽', sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(Math.round(n))+'%', cm=n=>String(Math.round(n*10)/10).replace('.',',');
 
-function fit(j){
+function fit(j,as){
   const h=mid(j.hem),k=mid(j.knee),r=mid(j.rise),L=mid(j.len),o={cut:'',why:'',rise:'',tip:[]};
   if(h!=null){
-    const base=h<S.skinny?'Скинни':h<S.slim?'Зауженные':'Прямые';
+    const base=h<S.slim?SLIM:'Прямые';
     if(k!=null){const d=h-k;o.cut=d>=5?'Клёш':d>=2?'Буткат':h>=26?'Широкие прямые':base;o.why='низ '+(d>=0?'шире':'уже')+' колена на '+cm(Math.abs(d))+' см'}
     else{o.cut=h>=S.boot?'Клёш':h>=S.straight?'Буткат':base;o.why='выход '+cm(h)+' см';
       if(h>=S.slim&&h<S.slim+1)o.why+=', слегка заужены';
       if(h>=S.straight)o.tip.push('Без замера колена могут оказаться широкими прямыми')}
   }else o.tip.push('Нет замера выхода, крой не определить');
-  if(r!=null)o.rise=r<S.rlow?'очень низкая посадка':r<S.rmid?'низкая посадка':r<S.rhigh?'средняя посадка':'высокая посадка';
+  if(as)o.cut=as;
   const si=mid(j.ins);let a,b;
   if(si!=null)a=b=si;else if(L!=null&&r!=null)a=b=L-r-1;else if(L!=null){a=L-24;b=L-20;o.rough=1}
   if(a!=null){const t=o.cut==='Клёш'?[7,0]:o.cut==='Буткат'?[5,1]:[3,2],q=S.leg/100;o.h=[Math.round((a-t[0])/q),Math.round((b+t[1])/q)];if(o.rough)o.tip.push('Рост грубо: нет замера посадки')}
+  // границы посадки заданы для роста 168: на высоких те же сантиметры сидят ниже, на невысоких выше
+  if(r!=null){const x=o.h&&!o.rough?r*336/(o.h[0]+o.h[1]):r;o.rise=x<S.rlow?'очень низкая посадка':x<S.rmid?'низкая посадка':x<S.rhigh?'средняя посадка':'высокая посадка'}
   const w=mid(j.pot);if(w!=null)o.w='W'+Math.round(w*2/2.54);
   return o}
 function price(j){const c=money(j.cost);if(c==null)return{};const all=c+(money(j.extra)||0),t=j.status==='sold'?money(j.sold):money(j.ask);
@@ -149,10 +184,23 @@ function chain(a){const n=a.length;if(n<3)return a;const D=a.map(x=>a.map(y=>100
   for(let s=0;s<Math.min(n,40);s++){const p=[s],u=new Set(p);let l=0;while(p.length<n){let c=p[p.length-1],m=-1;for(let i=0;i<n;i++)if(!u.has(i)&&(m<0||D[c][i]<D[c][m]))m=i;l+=D[c][m];p.push(m);u.add(m)}if(l<bl){bl=l;best=p}}
   for(let go=1,t=0;go&&t<30;t++){go=0;for(let i=0;i<n-1;i++)for(let k=i+1;k<n;k++){const p=best,A=i?D[p[i-1]][p[k]]-D[p[i-1]][p[i]]:0,B=k<n-1?D[p[i]][p[k+1]]-D[p[k]][p[k+1]]:0;if(A+B<-1e-6){best=[...p.slice(0,i),...p.slice(i,k+1).reverse(),...p.slice(k+1)];go=1}}}
   return best.map(i=>a[i])}
+// ---- сравнение по пропорциям: длина задаёт масштаб, остальные замеры должны идти следом ----
+const W2={pot:['талия','шире','уже'],pob:['бёдра','шире','уже'],len:['длина','больше','меньше'],rise:['посадка','выше','ниже'],hem:['выход','шире','уже'],knee:['колено','шире','уже'],ins:['шаговый шов','длиннее','короче']};
+const vec=j=>{const v={};for(const[k]of M){const x=mid(j[k]);if(x>0)v[k]=x}if(!v.len&&v.ins&&v.rise)v.len=v.ins+v.rise+1;return v};
+function prop(e,j){const a=vec(e),b=vec(j),byLen=!!(a.len&&b.len),c=M.filter(([k])=>a[k]&&b[k]&&!(byLen&&k==='len'));if(!c.length)return null;
+  let k;if(byLen)k=b.len/a.len;else{let s=0,w=0;for(const[x,,d]of c){const q=(a[x]/d)**2;s+=q*Math.log(b[x]/a[x]);w+=q}k=Math.exp(s/w)}
+  let s=0,mz=0;const d=c.map(([x,,st])=>{const z=(b[x]-a[x]*k)/st;s+=z*z;mz=Math.max(mz,Math.abs(z));return{k:x,a:a[x],want:a[x]*k,b:b[x],d:b[x]-a[x]*k,z}}),n=c.length+(byLen?1:0);
+  const p=Math.round(100*Math.exp(-.35*s/c.length)*Math.min(1,.4+.15*Math.max(n,byLen?0:c.length)));
+  const raw=p>=75&&mz<1.2?'ok':p<55||mz>=2.2?'bad':'mid',noE=[],noJ=[];for(const x of['hem','rise']){if(!b[x])noJ.push(x);else if(!a[x])noE.push(x)}
+  // без выхода и посадки нельзя сказать, что фит тот же
+  return{e,k,byLen,p,mz,d,n:c.length,raw,noE,noJ,lv:raw==='ok'&&(noE.length||noJ.length||c.length<3)?'mid':raw}}
+const LVN={ok:0,mid:1,bad:2}, top=(l,j)=>l.map(e=>prop(e,j)).filter(Boolean).sort((x,y)=>LVN[x.lv]-LVN[y.lv]||y.p+2*y.n-x.p-2*x.n)[0];
 const near=(j,n=3)=>rows.filter(x=>x.id!==j.id).map(x=>({x,p:sim(j,x)})).filter(o=>o.p>=50).sort((a,b)=>b.p-a.p).slice(0,n);
 
 
 const src=id=>esc(PH.get(id)||'');
+const pic=(j,a)=>j.photos?.length?`<button class="pic" data-v="${a}:${esc(j.id)}" aria-label="Смотреть фото: ${esc(j.name)}"><img src="${src(j.photos[0])}" alt="" loading="lazy">${j.photos.length>1?`<i>${j.photos.length}</i>`:''}</button>`:`<button class="pic" data-${a}="${esc(j.id)}" aria-label="Добавить фото: ${esc(j.name)}"><span>Добавить<br>фото</span></button>`;
+const flip=new Set();let mzAll=LS.get('mz')==='1';const mzOpen=id=>mzAll!==flip.has(id);
 const stOpt=v=>Object.entries(ST).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');
 function priceHtml(j){const p=price(j);if(p.all==null)return'<span class="m">Нет цены закупки</span>';
   let o=`<div class="m s">Закупка ${rub(p.all)}</div>`;
@@ -169,21 +217,22 @@ function view(){
 
 function render(){
   if(!ready)return;
-  const a=view(),bySim=$('so').value==='sim',sold=rows.filter(j=>j.status==='sold'),work=rows.filter(j=>WORK.includes(j.status)),sum=(l,f)=>l.reduce((t,j)=>t+(f(j)||0),0);
+  const a=shown=view(),bySim=$('so').value==='sim',sold=rows.filter(j=>j.status==='sold'),work=rows.filter(j=>WORK.includes(j.status)),sum=(l,f)=>l.reduce((t,j)=>t+(f(j)||0),0);
   const pr=sum(sold,j=>price(j).profit),sc=sum(sold.filter(j=>price(j).pct!=null),j=>price(j).all),bad=rows.filter(j=>BAD.includes(j.status));
   $('kpi').innerHTML=[[rub(sum(work,j=>price(j).all)),`в работе, пар: ${work.length}`],[rub(pr),`прибыль, продано: ${sold.length}`],[sc?sg(pr/sc*100):'—','плюс к закупке'],[bad.length+' из '+rows.length,'не подошли']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
   $('msg').hidden=a.length>0;$('msg').textContent=rows.length?'По этим фильтрам пар нет.':'Здесь пока пусто. Нажми плюс и вставь запись с замерами.';
   $('list').innerHTML=a.map((j,i)=>{const p=bySim&&i?sim(a[i-1],j):0,f=fit(j),bad=BAD.includes(j.status),n=near(j,2);return`<article class="row${bad?' bad':''}">
-<button class="pic" data-e="${esc(j.id)}" aria-label="Открыть: ${esc(j.name)}">${j.photos?.length?`<img src="${src(j.photos[0])}" alt="" loading="lazy">`:'<span>Добавить<br>фото</span>'}</button>
+${pic(j,'e')}
 <div><button class="nm" data-e="${esc(j.id)}">${esc(j.name)}</button>${j.color?`<div class="s m">${esc(j.color)}</div>`:'<br>'}<select data-s="${esc(j.id)}" aria-label="Статус: ${esc(j.name)}">${stOpt(j.status)}</select>${bad?`<p><b class="r">${esc(j.reason||'Причина не записана')}</b></p>`:''}${j.note?`<p class="s m">${esc(j.note)}</p>`:''}</div>
-<dl class="s">${M.filter(([k])=>j[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(j[k])}</dd>`).join('')||'<dt>Замеров нет</dt><dd></dd>'}</dl>
+<div>${M.some(([k])=>j[k])?`<button class="lnk mz" type="button" data-mz="${esc(j.id)}" aria-expanded="${mzOpen(j.id)}">Замеры</button><dl class="s"${mzOpen(j.id)?'':' hidden'}>${M.filter(([k])=>j[k]).map(([k,t])=>`<dt>${t}</dt><dd>${esc(j[k])}</dd>`).join('')}</dl>`:'<span class="s m">Замеров нет</span>'}</div>
 <div>${has(j)?`${tag(f.cut)}<p>${esc([f.why,f.rise].filter(Boolean).join(', '))}</p>${f.h?`<p>Рост <b>${hTxt(f)}</b>${f.w?`, талия около ${f.w}`:''}</p>`:f.w?`<p>Талия около ${f.w}</p>`:''}<p class="s m">${f.tip.join('. ')}</p>${n.length?`<p class="s">Похожи: ${n.map(o=>esc(o.x.name)+' '+o.p+'%').join(', ')}</p>`:''}`:'<p class="m">Добавь замеры, и появится вывод</p>'}</div>
 <div>${priceHtml(j)}</div>${p>=50?`<span class="lk">совпадение с парой выше ${p}%</span>`:''}</article>`}).join('');
+  $('mzall').textContent=mzAll?'Свернуть все замеры':'Развернуть все замеры';$('mzall').hidden=!a.some(has);
   analysis(sold,bad)}
 
 function analysis(sold,bad){
   const t=CUTS.map(c=>{const l=rows.filter(j=>fit(j).cut===c);return{c,n:l.length,b:l.filter(j=>BAD.includes(j.status)).length,l}}).filter(x=>x.n),mx=Math.max(1,...t.map(x=>x.n));
-  const nar=t.filter(x=>['Скинни','Зауженные'].includes(x.c)),nn=nar.reduce((s,x)=>s+x.n,0),nb=nar.reduce((s,x)=>s+x.b,0),out=[];
+  const nar=t.filter(x=>x.c===SLIM),nn=nar.reduce((s,x)=>s+x.n,0),nb=nar.reduce((s,x)=>s+x.b,0),out=[];
   if(nn&&nb/nn>=.5)out.push(`Выход уже ${cm(S.slim)} см: не подошли ${nb} из ${nn}. Пока это самый рискованный крой.`);
   const best=t.map(x=>{const p=x.l.filter(j=>j.status==='sold').map(j=>price(j).pct).filter(v=>v!=null);return{c:x.c,n:p.length,p:p.reduce((a,b)=>a+b,0)/p.length}}).filter(x=>x.n).sort((a,b)=>b.p-a.p);
   best.forEach(x=>out.push(`${x.c}: средний плюс ${sg(x.p)}, продаж: ${x.n}.`));
@@ -195,12 +244,13 @@ function analysis(sold,bad){
 $('mf').innerHTML=M.map(([k,t])=>`<label>${t}, см<input id="${k}" autocomplete="off" placeholder="${k==='pot'?'38-39':''}"></label>`).join('');
 $('color').innerHTML=COL.map(c=>`<option value="${c}">${c||'не указан'}</option>`).join('');$('status').innerHTML=stOpt('way');
 $('fc').innerHTML='<option value="">Любой крой</option>'+CUTS.map(c=>`<option>${c}</option>`).join('');
+const REF=['name','color',...M.map(m=>m[0]),'sold','note'];
 const FL=['name','color','status','reason',...M.map(m=>m[0]),'cost','extra','ask','sold','note'];
 const read=()=>{const o={id:cur?.id};FL.forEach(k=>o[k]=$(k).value.trim());o.photos=photos.slice();return o};
-function open(j,d){cur=j||null;const v=d||j||{status:'way'};FL.forEach(k=>$(k).value=v[k]??'');if(!$('status').value)$('status').value='way';photos=[...(v.photos||[])];$('paste').value=d?.paste||'';$('pw').hidden=!!j;$('dt').textContent=j?'Изменить пару':'Новая пара';$('del').hidden=!j;$('er').textContent='';$('file').value='';shots();prev();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
-function shots(){$('ph').innerHTML=photos.map((p,i)=>`<div><img src="${src(p)}" alt="Фото ${i+1}"><button type="button" data-x="${i}" aria-label="Убрать фото ${i+1}">×</button></div>`).join('')}
-function prev(){const j=read(),f=fit(j),n=near(j),b=n.filter(o=>BAD.includes(o.x.status)&&o.p>=60);
-  $('pv').innerHTML=(has(j)?`${tag(f.cut)}<p>${esc([f.why,f.rise].filter(Boolean).join(', '))}</p>${f.h?`<p>Рост <b>${hTxt(f)}</b></p>`:''}${f.w?`<p>Талия около ${f.w}</p>`:''}${f.tip.map(t=>`<p class="s">${t}</p>`).join('')}`:'<p>Впиши замеры, и здесь появятся крой, посадка и рост.</p>')+b.map(o=>`<p><b class="r">Осторожно: ${o.p}% совпадения с «${esc(o.x.name)}», ${o.x.reason?esc(o.x.reason.toLowerCase()):'они не подошли'}</b></p>`).join('')+(n.length?`<p class="s">Похожие пары: ${n.map(o=>esc(o.x.name)+' '+o.p+'%').join(', ')}</p>`:'')+priceHtml(j)}
+function open(j,d,kd='jeans'){kind=kd;const rf=kd==='ref';$('f').classList.toggle('ref',rf);$('sl').textContent=rf?'Уходят за, ₽':'Проданы за, ₽';$('tk').innerHTML='<option value="">Выбери пару или впиши новую ниже</option>'+(rf?rows.filter(x=>vec(x).len||M.filter(([k])=>mid(x[k])).length>2).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''):'');$('tk').parentNode.hidden=!!j;cur=j||null;const v=d||j||{status:'way'};FL.forEach(k=>$(k).value=v[k]??'');if(!$('status').value)$('status').value='way';photos=[...(v.photos||[])];$('paste').value=d?.paste||'';$('pw').hidden=!!j;$('dt').textContent=rf?(j?'Крутая пара':'Новая крутая пара'):j?'Изменить пару':'Новая пара';$('del').hidden=!j;$('er').textContent='';$('file').value='';shots();prev();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function shots(){$('ph').innerHTML=photos.map((p,i)=>`<div><button class="see" type="button" data-pv="${i}" aria-label="Смотреть фото ${i+1}"><img src="${src(p)}" alt=""></button><button type="button" data-x="${i}" aria-label="Убрать фото ${i+1}">×</button></div>`).join('')}
+function prev(){const j=read(),rf=kind==='ref',f=fit(j),n=rf?[]:near(j),b=n.filter(o=>BAD.includes(o.x.status)&&o.p>=60);
+  $('pv').innerHTML=(has(j)?`${tag(f.cut)}<p>${esc([f.why,f.rise].filter(Boolean).join(', '))}</p>${f.h?`<p>Рост <b>${hTxt(f)}</b></p>`:''}${f.w?`<p>Талия около ${f.w}</p>`:''}${f.tip.map(t=>`<p class="s">${t}</p>`).join('')}`:'<p>Впиши замеры, и здесь появятся крой, посадка и рост.</p>')+b.map(o=>`<p><b class="r">Осторожно: ${o.p}% совпадения с «${esc(o.x.name)}», ${o.x.reason?esc(o.x.reason.toLowerCase()):'они не подошли'}</b></p>`).join('')+(n.length?`<p class="s">Похожие пары: ${n.map(o=>esc(o.x.name)+' '+o.p+'%').join(', ')}</p>`:'')+(rf?'':priceHtml(j))}
 function parse(t){const o={},l=t.toLowerCase().replace(/ё/g,'е'),g=(k,re)=>{const m=l.match(new RegExp('(?:'+re+')\\s*'+NUM));if(m)o[k]=(m[2]?m[1]+'-'+m[2]:m[1]).replace(/\./g,',')};
   g('pot','пот|пояс|тали[ияюе]');g('pob','поб|бедр[а-я]*');g('len','длина');g('hem','выход|ширина');g('rise','посадк[а-я]*');g('knee','колен[а-я]*');g('ins','шов');
   const cut=l.search(/(^|\s)(пот|поб|пояс|тали|бедр|длина|выход|посадк|высота|замер|шов|колен|ушли|продан)/),head=cut<0?l:l.slice(0,cut),c=head.match(/(\d{3,6})/);if(c)o.cost=c[1];
@@ -209,20 +259,25 @@ function parse(t){const o={},l=t.toLowerCase().replace(/ё/g,'е'),g=(k,re)=>{co
   if(BAD.includes(o.status)){const r=t.match(/(?:отмен[а-я]*|отказ)\s*[:,.-]?\s*([^\n]+)/i);if(r&&!/^\W*отмен/i.test(r[1]))o.reason=r[1].trim()}
   for(const[k,re]of[['голубые','голуб'],['светлые','светл'],['синие','син'],['тёмные','темн'],['чёрные','черн'],['серые','сер[ыо]'],['белые','бел']])if(new RegExp('(^|\\s)'+re).test(l)){o.color=k;break}
   const nm=(cut<0?t:t.slice(0,cut)).replace(/\d+/g,'').replace(/джинсы/i,'').replace(/(^|\s)(выложены|получены|отправлены|себе|отмена|отказ)(?=\s|$)/gi,' ').replace(/\s+/g,' ').trim();if(nm)o.name=nm[0].toUpperCase()+nm.slice(1);return o}
-$('paste').oninput=()=>{const o=parse($('paste').value);for(const k in o)$(k).value=o[k];prev()};
+$('paste').oninput=()=>{const o=parse($('paste').value);for(const k in o)if(kind!=='ref'||REF.includes(k))$(k).value=o[k];prev()};
+$('tk').onchange=()=>{const j=rows.find(x=>x.id===$('tk').value);if(!j)return;REF.forEach(k=>{if(k!=='note')$(k).value=j[k]??''});if(!j.sold)$('sold').value=j.ask??'';photos=[...(j.photos||[])];shots();prev();keep()};
 $('f').addEventListener('input',e=>{if(e.target.id!=='paste'&&e.target.id!=='file')prev()});
 
 let tt;function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Вернуть';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?9000:3500)}
 const why=e=>e?.name==='QuotaExceededError'?'На устройстве не хватает места.':'Не сохранилось. Закрой приложение, открой снова и повтори.';
-const body=j=>{const o={};for(const k of[...FL,'photos','at'])if(j[k]!=null&&j[k]!=='')o[k]=j[k];return o};
-$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const j=read();if(!j.name){$('er').textContent='Нужно название';$('name').focus();return}
-  if(j.status==='sold'&&money(j.sold)==null){$('er').textContent='Впиши, за сколько продали';$('sold').focus();return}
+const body=(j,rf)=>{const o={};for(const k of[...(rf?REF:FL),'photos','at'])if(j[k]!=null&&j[k]!=='')o[k]=j[k];return o};
+$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const j=read(),rf=kind==='ref';if(!j.name){$('er').textContent='Нужно название';$('name').focus();return}
+  if(rf&&Object.keys(vec(j)).length<3){$('er').textContent='Впиши длину и ещё хотя бы два замера, иначе не с чем сравнивать';$('len').focus();return}
+  if(!rf&&j.status==='sold'&&money(j.sold)==null){$('er').textContent='Впиши, за сколько продали';$('sold').focus();return}
   if(!db){$('er').textContent='Память ещё не открылась, подожди пару секунд';return}
-  busy=1;$('save').textContent='Сохраняю…';try{j.at=cur?.at||Date.now();await(cur?db.doc('jeans/'+cur.id):db.collection('jeans').doc()).set(body(j));$('dlg').close();toast('Сохранено')}catch(x){$('er').textContent=why(x)}busy=0;$('save').textContent='Сохранить'};
+  busy=1;$('save').textContent='Сохраняю…';try{j.at=cur?.at||Date.now();const c=rf?'refs':'jeans';await(cur?db.doc(c+'/'+cur.id):db.collection(c).doc()).set(body(j,rf));$('dlg').close();toast('Сохранено')}catch(x){$('er').textContent=why(x)}busy=0;$('save').textContent='Сохранить'};
 $('cl').onclick=()=>$('dlg').close();$('fab').onclick=()=>open();
 const mq=matchMedia('(max-width:760px)'),place=()=>mq.matches?$('mf').after($('pv')):$('f').append($('pv'));place();mq.addEventListener('change',place);
-$('del').onclick=async()=>{const j=cur;if(!j||busy)return;busy=1;try{await db.doc('jeans/'+j.id).delete();$('dlg').close();toast('Удалено: '+j.name,()=>db.doc('jeans/'+j.id).set(body(j)).catch(x=>toast(why(x))))}catch(x){$('er').textContent=why(x)}busy=0};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){const j=rows.find(x=>x.id===b.dataset.e);if(j)open(j)}const x=e.target.closest('[data-x]');if(x){photos.splice(+x.dataset.x,1);shots();keep()}});
+$('del').onclick=async()=>{const j=cur,rf=kind==='ref',at=(rf?'refs/':'jeans/')+j?.id;if(!j||busy)return;busy=1;try{await db.doc(at).delete();$('dlg').close();toast('Удалено: '+j.name,()=>db.doc(at).set(body(j,rf)).catch(x=>toast(why(x))))}catch(x){$('er').textContent=why(x)}busy=0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){const j=rows.find(x=>x.id===b.dataset.e);if(j)open(j)}const c=e.target.closest('[data-r]');if(c){const j=refs.find(x=>x.id===c.dataset.r);if(j)open(j,null,'ref')}
+  const v=e.target.closest('[data-v]');if(v){const[t,...i]=v.dataset.v.split(':');look((t==='r'?refs:shown),i.join(':'))}const pv=e.target.closest('[data-pv]');if(pv)look([{id:0,name:$('name').value||'Фото',photos}],0,+pv.dataset.pv);
+  const z=e.target.closest('[data-mz]');if(z){const i=z.dataset.mz;flip.has(i)?flip.delete(i):flip.add(i);z.setAttribute('aria-expanded',mzOpen(i));z.nextElementSibling.hidden=!mzOpen(i)}
+  const x=e.target.closest('[data-x]');if(x){photos.splice(+x.dataset.x,1);shots();keep()}});
 $('list').addEventListener('change',async e=>{const id=e.target.dataset.s;if(!id)return;const j=rows.find(x=>x.id===id),v=e.target.value;
   if((v==='sold'&&money(j.sold)==null)||(BAD.includes(v)&&!j.reason)){e.target.value=j.status;open(j);$('status').value=v;prev();$(v==='sold'?'sold':'reason').focus();return}
   try{await db.doc('jeans/'+id).update({status:v})}catch(x){e.target.value=j.status;toast(why(x))}});
@@ -231,15 +286,75 @@ $('file').onchange=async()=>{const fs=[...$('file').files];if(!fs.length)return;
   busy=0;$('file').value=''};
 ['q','fs','fc','so'].forEach(i=>$(i).addEventListener('input',()=>{render();try{localStorage.setItem('jeans-'+i,$(i).value)}catch{}}));
 ['fs','fc','so'].forEach(i=>{try{const v=localStorage.getItem('jeans-'+i);if(v!=null)$(i).value=v;if($(i).selectedIndex<0)$(i).selectedIndex=0}catch{}});
-$('set').innerHTML=Object.keys(DEF).map(k=>`<label>${SL[k]}<input id="s-${k}" inputmode="decimal"></label>`).join('');
+for(const[b,l]of[['set',SL],['lset',SQ]])$(b).innerHTML=Object.keys(l).map(k=>`<label>${l[k]}<input id="s-${k}" inputmode="decimal"></label>`).join('');
 const fillS=()=>Object.keys(DEF).forEach(k=>{const e=$('s-'+k);if(document.activeElement!==e)e.value=String(S[k]).replace('.',',')});fillS();
-$('set').onchange=async e=>{const k=e.target.id.slice(2),v=money(e.target.value);if(v==null||v<=0){fillS();e.target.value=S[k];return}S={...S,[k]:v};render();try{await db.doc('meta/settings').set(S)}catch(x){toast(why(x))}};
+$('set').onchange=$('lset').onchange=$('s-cap').onchange=async e=>{const k=e.target.id.slice(2),v=money(e.target.value);if(v==null||v<=0){fillS();e.target.value=S[k];return}S={...S,[k]:v};render();liq();try{await db.doc('meta/settings').set(S)}catch(x){toast(why(x))}};
 $('csv').onclick=async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['Название','Статус','Причина','Цвет',...M.map(m=>m[1]),'Крой','Посадка','Рост от','Рост до','Закупка всего','Цена','Прибыль','Плюс %','Заметка'];
   const t=[H,...view().map(j=>{const f=fit(j),p=price(j);return[j.name,ST[j.status],j.reason,j.color,...M.map(m=>j[m[0]]),f.cut,f.rise,f.h?.[0],f.h?.[1],p.all,p.t,p.profit,p.pct==null?'':Math.round(p.pct),j.note]})].map(r=>r.map(q).join(';')).join('\r\n');
   try{await give(new File(['\ufeff'+t],'Джинсы.csv',{type:'text/csv'}))}catch{}};
 
+// ---- вкладки и замеры ----
+function tab(t){document.body.dataset.tab=t;document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});LS.set('tab',t)}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab(b.dataset.tab);scrollTo(0,0)}};
+document.querySelector('.tabs').onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;const t=document.body.dataset.tab==='liq'?'list':'liq';tab(t);$('tb-'+t).focus()};
+tab(LS.get('tab')==='liq'?'liq':'list');
+$('mzall').onclick=()=>{mzAll=!mzAll;flip.clear();LS.set('mz',mzAll?'1':'0');render()};
+
+// ---- ликвидность ----
+$('cm').innerHTML=M.map(([k,t])=>`<label>${t}, см<input id="c-${k}" placeholder="${k==='pot'?'38-39':''}"></label>`).join('');
+const CF=['paste',...M.map(m=>m[0]),'cost','extra','plan'], chkd=()=>{const o={};CF.forEach(k=>o[k]=$('c-'+k).value.trim());return o};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1];
+const off1=d=>`${W2[d.k][0]} ${d.d>0?W2[d.k][1]:W2[d.k][2]} на ${cm(Math.abs(d.d))} см`;
+const misfit=j=>BAD.includes(j.status)&&(j.reason?!/дефект|продав|отмен/i.test(j.reason):j.status==='refuse');
+function judge(j){
+  const best=top(refs,j),no=rows.filter(misfit).map(e=>prop(e,j)).filter(x=>x&&x.n>1&&x.raw==='ok').sort((a,b)=>b.p-a.p)[0];
+  const same=best?.raw==='ok'&&best.n>1?fit(best.e).cut:'',f=fit(j,same||undefined),o={best,f,no,lv:{}};
+  const nm=x=>`«${x.e.name}»`,out=best?best.d.filter(d=>Math.abs(d.z)>=1).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z)).slice(0,3).map(off1):[];
+  if(best){let l=best.lv;const AC={hem:'выход',rise:'посадку'},GN={hem:'выхода',rise:'посадки'};o.fit=l==='ok'?`Тот же, что у ${nm(best)}, совпадение ${best.p}%`:best.raw==='ok'?`Похоже на ${nm(best)}, ${best.p}%`:l==='mid'?`Близко к ${nm(best)}, ${best.p}%`:`Другой. Ближе всех ${nm(best)}, но совпадение ${best.p}%`;
+    if(out.length)o.fit+=`: ${list(out)}`;if(best.raw!=='bad'){if(best.noJ.length)o.fit+=`. Впиши ${list(best.noJ.map(x=>AC[x]))}, без этого точно не сказать`;if(best.noE.length)o.fit+=`. У ${nm(best)} нет ${list(best.noE.map(x=>GN[x]))}, допиши её замеры`}
+    if(no&&no.p>best.p){l='bad';o.fit+=`. Ещё больше похожи на ${nm(no)}, ${no.p}%, а они не подошли${no.e.reason?': '+no.e.reason.toLowerCase():''}`}
+    o.lv.fit=l}
+  else if(no){o.lv.fit='bad';o.fit=`Как у ${nm(no)}, ${no.p}%, а они не подошли${no.e.reason?': '+no.e.reason.toLowerCase():''}`}
+  const w=mid(j.pot),bad=[];if(f.h&&f.h[1]<S.hlo)bad.push('на такой маленький рост покупателей мало');if(f.h&&f.h[0]>S.hhi)bad.push('на такой высокий рост покупателей мало');if(w!=null&&w<S.plo)bad.push('талия очень узкая');if(w!=null&&w>S.phi)bad.push('талия очень широкая');
+  if(f.h||w!=null){o.lv.size=bad.length?'mid':'ok';o.size=[f.h?'рост '+hTxt(f):'',f.w?'талия около '+f.w:''].filter(Boolean).join(', ')+(bad.length?': '+list(bad):', ходовой размер')}
+  const plan=money(j.plan),rp=best&&best.lv!=='bad'?money(best.e.sold):null,raw=plan??rp??S.cap,T=Math.min(raw,S.cap),c=money(j.cost),x=money(j.extra)||0,max=T/(1+S.plus/100)-x;
+  const from=raw>S.cap?`потолок аккаунта, хотя ${plan!=null?'ты хочешь':nm(best)+' уходят за'} ${rub(raw)}`:plan!=null?'твоя цена':rp!=null?'как '+nm(best):'потолок аккаунта';
+  o.price=`Продать за ${rub(T)} (${from}).`;
+  if(c!=null){const all=c+x,pr=T-all,pc=all?pr/all*100:0;o.lv.price=pc>=S.plus?'ok':pr>0?'mid':'bad';o.price+=` ${pr<0?'Минус':'Прибыль'} ${rub(Math.abs(pr))}, ${sg(pc)}.`}
+  if(o.lv.price!=='ok')o.price+=max>0?` Для ${sg(S.plus)} закупать не дороже ${rub(max)}${x?' плюс доставка':' вместе с доставкой'}.`:' С такой доставкой плюс не набрать.';
+  return o}
+function liq(){
+  if(!ready)return;const j=chkd(),n=Object.keys(vec(j)).length;let h='';
+  if(!n)h=`<div class="vd"><b>Норм или не норм</b><span>${refs.length?'Впиши замеры новой пары, и здесь появится ответ.':'Сначала добавь ниже хотя бы одну крутую пару, потом впиши замеры новой.'}</span></div>`;
+  else{const o=judge(j),L=o.lv,f=o.f,W={fit:'фит',size:'размер',price:'цена'},is=v=>Object.keys(W).filter(k=>L[k]===v).map(k=>W[k]),b=is('bad'),m=is('mid'),v=b.length?'bad':!L.fit?'':m.length?'mid':'ok';
+    h=`<div class="vd ${v}"><b>${{ok:'Норм',mid:'Спорно',bad:'Не норм'}[v]||'Не с чем сравнить'}</b><span>${{ok:'Ликвидность высокая',mid:'Ликвидность средняя, под вопросом '+list(m),bad:'Ликвидность низкая, '+(b.length>1?'мешают ':'мешает ')+list(b)}[v]||(refs.length?'Нет общих замеров с крутыми парами.':'Добавь ниже хотя бы одну крутую пару.')}</span></div>
+<dl class="chk">${o.fit?`<dt class="${L.fit}">Фит</dt><dd>${esc(o.fit)}</dd>`:''}<dt>Крой</dt><dd>${tag(f.cut).replace('big ','')}${f.rise?` ${f.rise}`:''}</dd>${o.size?`<dt class="${L.size}">Размер</dt><dd>${esc(o.size[0].toUpperCase()+o.size.slice(1))}</dd>`:''}<dt class="${L.price||''}">Цена</dt><dd>${esc(o.price)}</dd></dl>`;
+    const p=o.best;if(p)h+=`<table class="cmp"><thead><tr><th>Замер, см</th><th>${esc(p.e.name)}</th><th>${p.byLen?'Она же при длине '+cm(vec(j).len):'Она же в масштабе '+Math.round(p.k*100)+'%'}</th><th>Новая</th><th>Разница</th></tr></thead><tbody>${p.byLen?`<tr><td>Длина</td><td>${cm(vec(p.e).len)}</td><td>${cm(vec(j).len)}</td><td>${cm(vec(j).len)}</td><td class="m">масштаб ${Math.round(p.k*100)}%</td></tr>`:''}${p.d.map(d=>{const z=Math.abs(d.z),t=Math.abs(d.d)<.25?'0':(d.d>0?'+':'−')+cm(Math.abs(d.d));return`<tr><td>${M.find(m=>m[0]===d.k)[1]}</td><td>${cm(d.a)}</td><td>${cm(d.want)}</td><td>${cm(d.b)}</td><td><span class="${z>=2.2?'r':z>=1?'y':''}">${t}</span></td></tr>`}).join('')}</tbody></table>`;
+    h+=`<div class="rbt"><button class="b p" type="button" id="c-add">Добавить в учёт</button><button class="b" type="button" id="c-clr">Очистить</button></div>`}
+  $('res').innerHTML=h;
+  $('rcs').innerHTML=refs.map(r=>{const f=fit(r);return`<article class="rc">${pic(r,'r')}<div><button class="nm" data-r="${esc(r.id)}">${esc(r.name)}</button><br>${tag(f.cut).replace('big ','')}<p class="s">${esc([f.rise,f.h?'рост '+hTxt(f):''].filter(Boolean).join(', '))}</p><p class="s m">${M.filter(([k])=>r[k]).map(([k])=>`${W2[k][0]} ${esc(r[k])}`).join(', ')}</p>${money(r.sold)!=null?`<p class="s">Уходят за <b>${rub(money(r.sold))}</b></p>`:''}${(x=>x.length?`<p class="s"><span class="y tip">Допиши ${list(x)}</span></p>`:'')([['hem','выход'],['rise','посадку']].filter(([k])=>mid(r[k])==null).map(x=>x[1]))}${r.note?`<p class="s m">${esc(r.note)}</p>`:''}</div></article>`}).join('')||'<p class="m">Пока пусто. Добавь пары, которые сидят идеально: можно взять из учёта одним нажатием или вписать замеры.</p>'}
+const chSave=()=>LS.set('check',JSON.stringify(chkd()));
+$('cf').onsubmit=e=>e.preventDefault();
+$('cf').addEventListener('input',e=>{if(e.target.id==='s-cap')return;if(e.target.id==='c-paste'){const o=parse(e.target.value);for(const k in o)if(CF.includes(k))$('c-'+k).value=o[k]}liq();chSave()});
+try{const o=JSON.parse(LS.get('check'))||{};CF.forEach(k=>{if(o[k])$('c-'+k).value=o[k]})}catch{}
+$('res').onclick=e=>{if(e.target.id==='c-clr'){CF.forEach(k=>$('c-'+k).value='');chSave();liq();$('c-paste').focus()}
+  if(e.target.id==='c-add'){const o=chkd(),d={...parse(o.paste)};M.forEach(([k])=>d[k]=o[k]);d.cost=o.cost;d.extra=o.extra;d.ask=o.plan;d.paste=o.paste;d.status=d.status||'way';open(null,d);keep()}};
+$('radd').onclick=()=>open(null,null,'ref');
+
+// ---- просмотр фото: листаются подряд все пары списка ----
+let vi=0,vp=[];
+function look(l,id,n=0){vp=l.flatMap(j=>(j.photos||[]).map((p,i)=>({p,i,n:j.photos.length,name:j.name,id:j.id})));if(!vp.length)return;vi=Math.max(0,vp.findIndex(x=>x.id===id))+n;
+  $('vs').innerHTML=vp.map(()=>'<div><img alt=""></div>').join('');$('vw').showModal();$('vs').scrollLeft=vi*$('vs').clientWidth;seen()}
+function seen(){const x=vp[vi];if(!x)return;[...$('vs').children].forEach((d,i)=>{const m=d.firstChild;if(Math.abs(i-vi)<3){if(!m.src)m.src=PH.get(vp[i].p)||'';m.alt=`${vp[i].name}, фото ${vp[i].i+1}`}else m.removeAttribute('src')});$('vn').textContent=x.name;$('vc').textContent=x.n>1?`${x.i+1} из ${x.n}`:'';$('vl').disabled=!vi;$('vr').disabled=vi>=vp.length-1}
+const go=d=>{const n=Math.min(vp.length-1,Math.max(0,vi+d));if(n===vi)return;vi=n;$('vs').scrollTo({left:n*$('vs').clientWidth,behavior:'instant'});seen()};
+$('vs').addEventListener('scroll',()=>{const i=Math.round($('vs').scrollLeft/$('vs').clientWidth);if(i!==vi&&vp[i]){vi=i;seen()}},{passive:true});
+addEventListener('resize',()=>{if($('vw').open)$('vs').scrollLeft=vi*$('vs').clientWidth});
+$('vl').onclick=()=>go(-1);$('vr').onclick=()=>go(1);$('vx').onclick=()=>$('vw').close();
+$('vw').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
+$('vw').addEventListener('close',()=>{$('vs').innerHTML='';vp=[]});
+
 // ---- черновик: не пропадёт, если переключиться в другое приложение ----
-const keep=()=>LS.set('draft',$('dlg').open?JSON.stringify({id:cur?.id||null,d:{...read(),paste:$('paste').value}}):null);
+const keep=()=>LS.set('draft',$('dlg').open?JSON.stringify({id:cur?.id||null,k:kind,d:{...read(),paste:$('paste').value}}):null);
 $('f').addEventListener('input',keep);$('dlg').addEventListener('close',()=>LS.set('draft',null));
 
 // ---- копии ----
@@ -249,10 +364,10 @@ async function give(file){const touch=matchMedia('(pointer:coarse)').matches;
 const b64=buf=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]||'');r.onerror=()=>n(r.error);r.readAsDataURL(new Blob([buf],{type:'image/jpeg'}))});
 const last=()=>{const t=+LS.get('last');$('last').textContent=t?'Последняя копия: '+new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'Копий пока не было.'};last();
 $('exp').onclick=async()=>{const b=$('exp');b.disabled=true;b.textContent='Готовлю…';try{
-  const used=new Set(rows.flatMap(j=>j.photos||[])),ph={};for(const[k,v]of await all('photos'))if(used.has(k))ph[k]=await b64(v);
+  const used=new Set([...rows,...refs].flatMap(j=>j.photos||[])),ph={};for(const[k,v]of await all('photos'))if(used.has(k))ph[k]=await b64(v);
   const gone={};for(const[k,v]of await all('meta'))if(k.startsWith('gone:'))gone[k.slice(5)]=v;
   const n=new Date(),day=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-  if(await give(new File([JSON.stringify({app:'jeans',v:1,rows,settings:S,gone,photos:ph})],`Копия джинсов ${day}.json`,{type:'application/json'}))){LS.set('last',Date.now());last()}
+  if(await give(new File([JSON.stringify({app:'jeans',v:1,rows,refs,settings:S,gone,photos:ph})],`Копия джинсов ${day}.json`,{type:'application/json'}))){LS.set('last',Date.now());last()}
  }catch(e){toast('Копию сделать не вышло, попробуй ещё раз')}b.disabled=false;b.textContent='Сохранить копию'};
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f)return;try{
@@ -261,11 +376,15 @@ $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f
   const put=[],del=[],ph=Object.entries(o.photos||{}).filter(([k,v])=>typeof v==='string'&&!PH.has(k)).map(([k,v])=>[k,Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer]);
   for(const r of o.rows){if(!r||typeof r.id!=='string'||!r.name)continue;const d={};for(const k of FL)if(r[k]!=null)d[k]=String(r[k]);if(!ST[d.status])d.status='way';d.photos=(Array.isArray(r.photos)?r.photos:[]).filter(x=>typeof x==='string');d.at=+r.at||Date.now();d.up=+r.up||1;
     if((gone.get(r.id)||0)>d.up)continue;const m=mine.get(r.id);if(!m||(m.up||0)<d.up){put.push([r.id,d]);n++}}
+  const mr=new Map(refs.map(r=>[r.id,r])),pr=[],dr=[];let nr=0;
+  for(const r of Array.isArray(o.refs)?o.refs:[]){if(!r||typeof r.id!=='string'||!r.name)continue;const d={};for(const k of REF)if(r[k]!=null)d[k]=String(r[k]);d.photos=(Array.isArray(r.photos)?r.photos:[]).filter(x=>typeof x==='string');d.at=+r.at||Date.now();d.up=+r.up||1;
+    if((gone.get('ref:'+r.id)||0)>d.up)continue;const m=mr.get(r.id);if(!m||(m.up||0)<d.up){pr.push([r.id,d]);nr++}}
+  for(const[k,t]of Object.entries(o.gone||{}))if(k.startsWith('ref:')&&mr.has(k.slice(4))&&(mr.get(k.slice(4)).up||0)<+t)dr.push([k,+t]);
   for(const[k,t]of Object.entries(o.gone||{}))if(mine.has(k)&&(mine.get(k).up||0)<+t)del.push([k,+t]);
   const st={};for(const k in DEF)if(+o.settings?.[k]>0)st[k]=+o.settings[k];const fresh=!mine.size;
-  await tx(['jeans','photos','meta'],t=>{ph.forEach(([k,v])=>t.objectStore('photos').put(v,k));put.forEach(([k,d])=>{t.objectStore('jeans').put(d,k);t.objectStore('meta').delete('gone:'+k)});del.forEach(([k,v])=>{t.objectStore('jeans').delete(k);t.objectStore('meta').put(v,'gone:'+k)});if(fresh)t.objectStore('meta').put({...DEF,...st},'settings')});
+  await tx(['jeans','photos','meta'],t=>{ph.forEach(([k,v])=>t.objectStore('photos').put(v,k));put.forEach(([k,d])=>{t.objectStore('jeans').put(d,k);t.objectStore('meta').delete('gone:'+k)});del.forEach(([k,v])=>{t.objectStore('jeans').delete(k);t.objectStore('meta').put(v,'gone:'+k)});pr.forEach(([k,d])=>{t.objectStore('meta').put(d,'ref:'+k);t.objectStore('meta').delete('gone:ref:'+k)});dr.forEach(([k,v])=>{t.objectStore('meta').delete(k);t.objectStore('meta').put(v,'gone:'+k)});if(fresh)t.objectStore('meta').put({...DEF,...st},'settings')});
   ph.forEach(([k,v])=>PH.set(k,URL.createObjectURL(new Blob([v],{type:'image/jpeg'}))));if(fresh){S={...DEF,...st};fillS()}
-  await refresh();toast(n||del.length?`Загружено пар: ${n}`:'Новых записей в копии нет')}catch(e){toast('Это не похоже на копию учёта')}};
+  await refresh();toast(n||nr||del.length||dr.length?`Загружено пар: ${n}${nr?`, крутых: ${nr}`:''}`:'Новых записей в копии нет')}catch(e){toast('Это не похоже на копию учёта')}};
 
 // ---- запуск ----
 (async()=>{try{D0=await openDB();db=local;assets=store;
@@ -273,8 +392,8 @@ $('impf').onchange=async()=>{const f=$('impf').files[0];$('impf').value='';if(!f
   const st=await rq(D0.transaction('meta').objectStore('meta').get('settings'));if(st){S={...DEF,...st};fillS()}
   let dr=null;try{dr=JSON.parse(LS.get('draft'))}catch{}
   await refresh();
-  const used=new Set([...rows.flatMap(j=>j.photos||[]),...(dr?.d?.photos||[])]),old=ph.map(x=>x[0]).filter(k=>!used.has(k)&&parseInt(k.slice(0,-6),36)<Date.now()-864e5);if(old.length)tx(['photos'],t=>old.forEach(k=>t.objectStore('photos').delete(k))).catch(()=>{});
-  if(dr?.d){const j=dr.id&&rows.find(r=>r.id===dr.id);if(!dr.id||j){open(j||null,dr.d);$('er').textContent='Восстановила несохранённый черновик'}}
+  const used=new Set([...[...rows,...refs].flatMap(j=>j.photos||[]),...(dr?.d?.photos||[])]),old=ph.map(x=>x[0]).filter(k=>!used.has(k)&&parseInt(k.slice(0,-6),36)<Date.now()-864e5);if(old.length)tx(['photos'],t=>old.forEach(k=>t.objectStore('photos').delete(k))).catch(()=>{});
+  if(dr?.d){const rf=dr.k==='ref',j=dr.id&&(rf?refs:rows).find(r=>r.id===dr.id);if(!dr.id||j){tab(rf?'liq':'list');open(j||null,dr.d,rf?'ref':'jeans');$('er').textContent='Восстановила несохранённый черновик'}}
   navigator.storage?.persist?.().catch(()=>{});
  }catch(e){$('msg').textContent='Память устройства недоступна. Если это приватная вкладка, открой обычную.'}})();
 const solo=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('ios').hidden=!(ios&&!solo);
